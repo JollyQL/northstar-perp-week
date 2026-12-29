@@ -22,3 +22,12 @@ Paper trading only. No secrets are stored in this repository.
 The bot polls every five minutes, keeps its order counter and equity peak in
 a local state file so restarts resume cleanly, and flattens all positions
 ahead of the 2027-01-02 deadline so the final score is taken in cash.
+
+## Risk controls
+
+Leverage stays conservative, sizing shrinks as volatility rises, a
+drawdown pause blocks new entries after a sharp drop, and unique
+client order ids prevent duplicate fills across restarts.
+
+
+
