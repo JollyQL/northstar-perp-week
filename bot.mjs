@@ -50,11 +50,11 @@ async function api(path, init = {}) {
       'content-type': 'application/json',
       authorization: `Bearer ${KEY}`,
       'user-agent': 'Mozilla/5.0',
-      connection: 'close',
+
     },
   });
   const text = await res.text();
-  if (!res.ok) throw new Error(`HTTP ${res.status} ${path}: ${text.slice(0, 300)}`);
+if (!res.ok) throw new Error(`HTTP ${res.status} ${path}: ${text.slice(0, 300)}`);
   return JSON.parse(text);
 }
 
@@ -62,7 +62,7 @@ async function hyperliquid(body) {
   const res = await fetch('https://api.hyperliquid.xyz/info', {
     method: 'POST',
     signal: AbortSignal.timeout(15000),
-    headers: { 'content-type': 'application/json', connection: 'close' },
+    headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body),
   });
   if (!res.ok) throw new Error(`hyperliquid HTTP ${res.status}`);
