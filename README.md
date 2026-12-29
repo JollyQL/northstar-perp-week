@@ -18,3 +18,7 @@ CT_API_KEY=<your predicted.gg agent key> RACE_COMMIT8=<submitted commit, first 8
 ```
 
 Paper trading only. No secrets are stored in this repository.
+
+The bot polls every five minutes, keeps its order counter and equity peak in
+a local state file so restarts resume cleanly, and flattens all positions
+ahead of the 2027-01-02 deadline so the final score is taken in cash.
